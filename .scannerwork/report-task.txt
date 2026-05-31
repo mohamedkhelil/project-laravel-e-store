@@ -1,0 +1,7 @@
+organization=mohamedkhelil
+projectKey=mohamedkhelil_project-laravel-e-store
+serverUrl=https://sonarcloud.io
+serverVersion=8.0.0.88736
+dashboardUrl=https://sonarcloud.io/dashboard?id=mohamedkhelil_project-laravel-e-store
+ceTaskId=AZ5-TEM7xKNGTzNOrx4a
+ceTaskUrl=https://sonarcloud.io/api/ce/task?id=AZ5-TEM7xKNGTzNOrx4a

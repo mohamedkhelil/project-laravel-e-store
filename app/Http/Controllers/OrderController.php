@@ -33,7 +33,40 @@ class OrderController extends Controller
     public function create(): View
     {
         $availableProducts = \App\Models\Product::active()->get();
-        return view('orders_create', ['availableProducts' => $availableProducts]);
+
+        // Try to prefill the create-order form from the cart stored in session
+        $cartItems = collect(session('cart_items', []))->map(function ($cart) {
+            // $cart may be an array or an Eloquent model/arrayable
+            $product = null;
+            if (is_array($cart) && array_key_exists('product', $cart)) {
+                $product = $cart['product'];
+            } elseif (is_object($cart) && isset($cart->product)) {
+                $product = $cart->product;
+            }
+
+            $productArr = null;
+            if ($product) {
+                $productArr = [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'price' => $product->price,
+                    'stock' => $product->stock,
+                ];
+            }
+
+            return [
+                'product_id' => is_array($cart) ? ($cart['product_id'] ?? null) : ($cart->product_id ?? null),
+                'quantity' => is_array($cart) ? ($cart['quantity'] ?? 1) : ($cart->quantity ?? 1),
+                'product' => $productArr,
+            ];
+        })->filter(function ($i) {
+            return $i['product_id'] !== null;
+        })->values()->toArray();
+
+        // Get applied coupon from session if available
+        $appliedCoupon = session('applied_coupon', null);
+
+        return view('orders_create', ['availableProducts' => $availableProducts, 'cartItems' => $cartItems, 'appliedCoupon' => $appliedCoupon]);
     }
 
     public function store(Request $request): RedirectResponse

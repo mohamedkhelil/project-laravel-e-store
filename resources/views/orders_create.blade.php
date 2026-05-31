@@ -115,6 +115,13 @@
                         <span class="text-secondary">Subtotal:</span>
                         <span id="subtotal" class="fw-semibold">$0.00</span>
                     </div>
+                    <div class="d-flex justify-content-between mb-3" id="discount-row" style="display:none;">
+                        <span class="text-secondary">Discount (<span id="discount-percentage">0</span>%):</span>
+                        <span id="discount-amount" class="fw-semibold text-danger">-$0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2" id="coupon-code-row" style="display:none;">
+                        <small class="text-muted">Coupon: <span id="coupon-code-display" class="fw-bold"></span></small>
+                    </div>
                     <div class="d-flex justify-content-between mb-3">
                         <span class="text-secondary">Tax (10%):</span>
                         <span id="tax" class="fw-semibold">$0.00</span>
@@ -158,27 +165,27 @@
 <script>
     let itemCount = 1;
     const products = {!! json_encode($availableProducts->toArray()) !!};
+    const initialCartItems = {!! json_encode($cartItems ?? []) !!};
+    const initialCoupon = {!! json_encode($appliedCoupon ?? null) !!};
 
-    function addItemRow() {
-        const container = document.getElementById('items-container');
-        const newIndex = itemCount;
-        
-        const html = `
+    function renderRow(index, productId = '', quantity = 1) {
+        const productOptions = products.map(p => `
+            <option value="${p.id}" data-price="${p.price}" data-stock="${p.stock}" ${p.id == productId ? 'selected' : ''}>
+                ${p.name} - $${Number(p.price).toFixed(2)}
+            </option>`).join('');
+
+        return `
             <div class="item-row row g-3 align-items-end mb-4">
                 <div class="col-md-7">
                     <label class="form-label fw-semibold">Product</label>
-                    <select name="items[${newIndex}][product_id]" class="form-select form-select-lg product-select" required>
+                    <select name="items[${index}][product_id]" class="form-select form-select-lg product-select" required>
                         <option value="">-- Select a Product --</option>
-                        @foreach($availableProducts as $product)
-                            <option value="{{ $product->id }}" data-price="{{ $product->price }}" data-stock="{{ $product->stock }}">
-                                {{ $product->name }} - ${{ number_format($product->price, 2) }}
-                            </option>
-                        @endforeach
+                        ${productOptions}
                     </select>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label fw-semibold">Quantity</label>
-                    <input type="number" name="items[${newIndex}][quantity]" placeholder="Qty" min="1" value="1" class="form-control form-control-lg quantity-input" required>
+                    <input type="number" name="items[${index}][quantity]" placeholder="Qty" min="1" value="${quantity}" class="form-control form-control-lg quantity-input" required>
                 </div>
                 <div class="col-md-2">
                     <button type="button" onclick="removeItem(this)" class="btn btn-outline-danger w-100 btn-lg">
@@ -187,10 +194,14 @@
                 </div>
             </div>
         `;
-        
-        container.insertAdjacentHTML('beforeend', html);
+    }
+
+    function addItemRow() {
+        const container = document.getElementById('items-container');
+        const newIndex = itemCount;
+        container.insertAdjacentHTML('beforeend', renderRow(newIndex));
         itemCount++;
-        
+
         // Attach event listeners to new elements
         container.querySelectorAll('.product-select, .quantity-input').forEach(el => {
             el.addEventListener('change', calculateTotal);
@@ -248,11 +259,39 @@
             summaryDiv.insertAdjacentHTML('beforeend', html);
         });
 
-        const tax = subtotal * 0.10;
-        const shipping = subtotal >= 50 ? 0 : 10;
-        const total = subtotal + tax + shipping;
+        // Apply coupon discount if available
+        let discountAmount = 0;
+        let discountPercentage = 0;
+        let couponCode = null;
+        
+        if (initialCoupon && initialCoupon.discount) {
+            discountPercentage = initialCoupon.discount;
+            couponCode = initialCoupon.code;
+            discountAmount = (subtotal * discountPercentage) / 100;
+        }
+
+        // Apply discount to subtotal before calculating tax and shipping
+        const subtotalAfterDiscount = subtotal - discountAmount;
+        const tax = subtotalAfterDiscount * 0.10;
+        const shipping = subtotalAfterDiscount >= 50 ? 0 : 10;
+        const total = subtotalAfterDiscount + tax + shipping;
 
         document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+        
+        // Show/hide discount row
+        const discountRow = document.getElementById('discount-row');
+        const couponCodeRow = document.getElementById('coupon-code-row');
+        if (discountPercentage > 0) {
+            discountRow.style.display = 'flex';
+            couponCodeRow.style.display = 'block';
+            document.getElementById('discount-percentage').textContent = discountPercentage;
+            document.getElementById('discount-amount').textContent = '-$' + discountAmount.toFixed(2);
+            document.getElementById('coupon-code-display').textContent = couponCode || '';
+        } else {
+            discountRow.style.display = 'none';
+            couponCodeRow.style.display = 'none';
+        }
+        
         document.getElementById('tax').textContent = '$' + tax.toFixed(2);
         document.getElementById('shipping').textContent = shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2);
         document.getElementById('total').textContent = '$' + total.toFixed(2);
@@ -284,8 +323,21 @@
         document.getElementById('orderForm').submit();
     }
 
-    // Attach initial listeners
-    document.getElementById('items-container').querySelectorAll('.product-select, .quantity-input').forEach(el => {
+    // Initialize from session cart items if available
+    const container = document.getElementById('items-container');
+    if (initialCartItems && initialCartItems.length > 0) {
+        container.innerHTML = '';
+        itemCount = 0;
+        initialCartItems.forEach((it, i) => {
+            const qty = it.quantity || 1;
+            const pid = it.product_id || (it.product && it.product.id) || '';
+            container.insertAdjacentHTML('beforeend', renderRow(i, pid, qty));
+            itemCount++;
+        });
+    }
+
+    // Attach listeners and calculate totals
+    container.querySelectorAll('.product-select, .quantity-input').forEach(el => {
         el.addEventListener('change', calculateTotal);
         el.addEventListener('input', calculateTotal);
     });

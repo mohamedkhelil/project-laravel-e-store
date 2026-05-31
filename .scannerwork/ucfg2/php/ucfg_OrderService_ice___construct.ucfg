@@ -1,0 +1,27 @@
+
+&app\services\orderservice::__constructP
+FC:\Users\21656\Documents\My Games\my-app\app\Services\OrderService.php ("1*8
+2
+OrderService.php"
+ (
+implicit return*ý
+1 (0s
+q
+ (
+$productService"__id*L
+
+__unknown_file (0
+.
+$productServiceapp\services\productservicet
+r
+ (//
+app\services\orderservice"
+productService"__id*/
+
+__unknown_file (
+
+$productService*
+2::
+  (>.
+$productServiceapp\services\productserviceB
+app\services\orderserviceH

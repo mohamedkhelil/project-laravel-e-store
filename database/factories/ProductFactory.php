@@ -107,7 +107,7 @@ class ProductFactory extends Factory
         
         // Generate 2-3 English descriptions
         $descriptions = [];
-        for ($i = 0; $i < rand(2, 3); $i++) {
+        for ($i = 0; $i < random_int(2, 3); $i++) {
             $descriptions[] = $this->descriptions[array_rand($this->descriptions)];
         }
         

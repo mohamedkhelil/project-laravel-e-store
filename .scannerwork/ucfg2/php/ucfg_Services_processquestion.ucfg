@@ -1,0 +1,147 @@
+
+,app\services\chatbotservice::processquestionC
+9C:\Users\21656\Documents\My Games\my-app\app\Services.php" "(#"1*É
+2+ +(dèå
++> +(b
+%5*;
+
+__unknown_file (
+app\services\chatbotservice*)
+
+__unknown_file (
+
+	$question2detectquestiontype‹Ÿ
++ +(c
+%6*;
+
+__unknown_file (
+app\services\chatbotservice*)
+
+__unknown_file (
+
+	$question*)
+
+__unknown_file (
+
+	$response*"
+
+__unknown_file (
+
+%52saveconversation*
+3*˜
+3. 2(
+. 2(
+%7"$Arrayê
+ç
+. 2(
+%8"__mapSet*"
+
+__unknown_file (
+
+%7*'
+
+__unknown_file (	
+success*$
+
+__unknown_file (
+trueì
+ê
+. 2(
+%9"__mapSet*"
+
+__unknown_file (
+
+%7*%
+
+__unknown_file (	
+reply*)
+
+__unknown_file (
+
+	$responseé
+ã
+. 2(
+%10"__mapSet*"
+
+__unknown_file (
+
+%7*$
+
+__unknown_file (
+type*$
+
+__unknown_file (
+text"
+. 2(
+
+%7*π
+1% %(-R
+P
+" "(#
+	$question"__id*1
+
+__unknown_file (
+
+	$questionstring][
+% %(,
+%1*;
+
+__unknown_file (
+app\services\chatbotservice2buildcontextB
+@
+% %(,
+
+$context"__id*"
+
+__unknown_file (
+
+%1∂≥
+& &(A
+%2*;
+
+__unknown_file (
+app\services\chatbotservice*(
+
+__unknown_file (
+
+
+$context*)
+
+__unknown_file (
+
+	$question2constructpromptA
+?
+& &(A	
+$prompt"__id*"
+
+__unknown_file (
+
+%2àÖ
+( ((5
+%3*;
+
+__unknown_file (
+app\services\chatbotservice*'
+
+__unknown_file (
+	
+$prompt2callgeminiapiC
+A
+( ((5
+	$response"__id*"
+
+__unknown_file (
+
+%3_
+]
+* *(
+%4"__id*E
+
+__unknown_file ()*'
+app\services\chatbotservice"
+user*
+2
+3:
+"$ "(4
+	$questionstringB
+app\services\chatbotserviceH

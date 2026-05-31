@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -16,337 +16,474 @@
             --info-color: #0dcaf0;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
             overflow-x: hidden;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background-attachment: fixed;
         }
 
-        /* Navigation */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
         .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(10px);
+            background: rgba(13, 110, 253, 0.1) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+            animation: slideDown 0.6s ease-out;
         }
 
         .navbar-brand {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: var(--primary-color) !important;
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.3s ease;
         }
 
-        .navbar-brand i {
-            margin-right: 8px;
-        }
+        .navbar-brand:hover { transform: scale(1.05); }
+        .navbar-brand i { margin-right: 10px; }
 
         .nav-link {
-            font-weight: 500;
-            transition: all 0.3s ease;
-            color: #333 !important;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: rgba(255, 255, 255, 0.8) !important;
+            position: relative;
         }
 
-        .nav-link:hover {
-            color: var(--primary-color) !important;
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.4s ease;
         }
 
-        /* Hero Section */
+        .nav-link:hover { color: #ffffff !important; }
+        .nav-link:hover::after { width: 100%; }
+
         .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
             position: relative;
             overflow: hidden;
-            padding: 100px 0;
+            padding: 120px 0;
             color: white;
-            min-height: 85vh;
+            min-height: 90vh;
             display: flex;
             align-items: center;
+            animation: gradientShift 15s ease infinite;
         }
 
         .hero::before {
-            content: '';
+            content: "";
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
             pointer-events: none;
+            animation: float 6s ease-in-out infinite;
         }
 
         .hero-content {
             position: relative;
             z-index: 1;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            line-height: 1.2;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            letter-spacing: -2px;
+            animation: slideInLeft 0.8s ease-out;
         }
 
         .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 40px;
+            font-size: 1.4rem;
+            margin-bottom: 50px;
             opacity: 0.95;
             max-width: 600px;
-            line-height: 1.6;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
         }
 
         .hero-buttons {
             display: flex;
-            gap: 15px;
+            gap: 20px;
             flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
         }
 
         .btn-hero-primary {
-            background: white;
+            background: linear-gradient(135deg, #ffffff, #f0f0f0);
             color: #667eea;
             border: none;
-            padding: 14px 35px;
-            font-size: 1.1rem;
-            font-weight: 600;
+            padding: 16px 40px;
+            font-size: 1.15rem;
+            font-weight: 700;
             border-radius: 50px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             text-decoration: none;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hero-primary::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
         }
 
         .btn-hero-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-            color: #764ba2;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-hero-primary:hover::before {
+            width: 300px;
+            height: 300px;
         }
 
         .btn-hero-secondary {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
             color: white;
-            border: 2px solid white;
-            padding: 12px 33px;
-            font-size: 1.1rem;
-            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 14px 38px;
+            font-size: 1.15rem;
+            font-weight: 700;
             border-radius: 50px;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             text-decoration: none;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
         }
 
         .btn-hero-secondary:hover {
-            background: white;
-            color: #667eea;
-            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.2);
         }
 
-        /* Hero Illustration */
         .hero-illustration {
             position: relative;
             z-index: 1;
+            animation: fadeInRight 0.8s ease-out 0.3s both;
         }
 
         .illustration-circle {
             width: 100%;
-            height: 400px;
+            height: 420px;
             background: rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 150px;
-            backdrop-filter: blur(10px);
+            font-size: 180px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.3);
+            animation: float 6s ease-in-out infinite;
+            color: rgba(255, 255, 255, 0.9);
         }
 
-        /* Features Section */
         .features {
-            padding: 100px 0;
-            background: #f8f9fa;
+            padding: 120px 0;
+            background: rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.05) 0%, transparent 50%);
+            pointer-events: none;
         }
 
         .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #333;
-            margin-bottom: 60px;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 80px;
             text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+            letter-spacing: -1px;
         }
 
         .feature-card {
             text-align: center;
-            padding: 40px 30px;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
+            padding: 50px 35px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             height: 100%;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: all 0.5s;
+            pointer-events: none;
         }
 
         .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
         }
 
+        .feature-card:hover::before { top: -25%; left: -25%; }
+
         .feature-icon {
-            font-size: 3.5rem;
-            color: var(--primary-color);
-            margin-bottom: 20px;
+            font-size: 4rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+            display: inline-block;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.15) rotateY(10deg);
         }
 
         .feature-card h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-size: 1.7rem;
+            font-weight: 800;
             margin-bottom: 15px;
-            color: #333;
+            color: #ffffff;
+            letter-spacing: -0.5px;
         }
 
         .feature-card p {
-            color: #666;
-            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
             margin-bottom: 0;
+            font-size: 1.05rem;
         }
 
-        /* CTA Section */
         .cta-section {
-            background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
-            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+            backdrop-filter: blur(20px);
+            padding: 100px 0;
             color: white;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .cta-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
         }
 
         .cta-section h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
+            font-size: 3rem;
+            font-weight: 900;
             margin-bottom: 20px;
+            letter-spacing: -1px;
         }
 
         .cta-section p {
-            font-size: 1.2rem;
-            margin-bottom: 40px;
-            max-width: 600px;
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            max-width: 650px;
             margin-left: auto;
             margin-right: auto;
+            opacity: 0.95;
         }
 
         .cta-buttons {
             display: flex;
-            gap: 15px;
+            gap: 20px;
             justify-content: center;
             flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
         }
 
-        /* Footer */
         .footer {
-            background: #1a1a1a;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             color: white;
-            padding: 50px 0 20px;
+            padding: 60px 0 20px;
         }
 
         .footer-section h5 {
-            font-weight: 600;
-            margin-bottom: 20px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: #ffffff;
+            font-size: 1.15rem;
+            letter-spacing: -0.5px;
         }
 
         .footer-section a {
-            color: #aaa;
+            color: rgba(255, 255, 255, 0.7);
             text-decoration: none;
-            display: block;
-            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
             transition: all 0.3s ease;
+            font-weight: 500;
         }
 
         .footer-section a:hover {
-            color: var(--primary-color);
-            padding-left: 5px;
+            color: #667eea;
+            transform: translateX(5px);
         }
 
         .footer-bottom {
             text-align: center;
             margin-top: 40px;
             padding-top: 20px;
-            border-top: 1px solid #333;
-            color: #999;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
         }
 
         .social-links {
             display: flex;
             gap: 15px;
             justify-content: center;
-            margin-top: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
         .social-links a {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: var(--primary-color);
+            width: 45px;
+            height: 45px;
+            background: rgba(102, 126, 234, 0.3);
             color: white;
             border-radius: 50%;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             margin-bottom: 0 !important;
             padding-left: 0 !important;
+            border: 1px solid rgba(102, 126, 234, 0.5);
+            font-size: 1.1rem;
         }
 
         .social-links a:hover {
-            background: #0dcaf0;
-            transform: translateY(-3px);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
-            .hero {
-                padding: 60px 0;
-                min-height: auto;
-            }
+            .hero { padding: 80px 0; min-height: auto; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .hero-buttons { flex-direction: column; }
+            .btn-hero-primary, .btn-hero-secondary { width: 100%; justify-content: center; }
+            .illustration-circle { height: 300px; font-size: 100px; margin-top: 40px; }
+            .section-title { font-size: 2rem; }
+            .feature-card { padding: 40px 25px; }
+            .cta-section h2 { font-size: 2rem; }
+        }
 
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .btn-hero-primary,
-            .btn-hero-secondary {
-                width: 100%;
-                text-align: center;
-            }
-
-            .illustration-circle {
-                height: 300px;
-                font-size: 100px;
-                margin-top: 40px;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .feature-card {
-                padding: 30px 20px;
-            }
-
-            .cta-section h2 {
-                font-size: 1.8rem;
-            }
+        @media (max-width: 576px) {
+            .hero h1 { font-size: 2rem; }
+            .navbar-brand { font-size: 1.3rem; }
+            .feature-card h3 { font-size: 1.3rem; }
         }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container-fluid">
             <a class="navbar-brand" href="#">
@@ -357,24 +494,15 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#features">Features</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('login') }}">Login</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link btn btn-primary text-white ms-2" href="{{ route('register') }}">Register</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Login</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-primary text-white ms-2" href="{{ route('register') }}">Register</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="hero">
         <div class="container-fluid">
             <div class="row align-items-center g-5">
@@ -399,43 +527,34 @@
         </div>
     </section>
 
-    <!-- Features Section -->
     <section class="features" id="features">
         <div class="container">
             <h2 class="section-title">Why Choose E-Store?</h2>
             <div class="row g-4">
                 <div class="col-md-6 col-lg-3">
                     <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-lightning-charge"></i>
-                        </div>
+                        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
                         <h3>Lightning Fast</h3>
                         <p>Optimized performance for smooth shopping experience on all devices.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-shield-check"></i>
-                        </div>
+                        <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
                         <h3>Secure & Safe</h3>
                         <p>Your data is protected with enterprise-grade security measures.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-gift"></i>
-                        </div>
+                        <div class="feature-icon"><i class="bi bi-gift"></i></div>
                         <h3>Best Prices</h3>
                         <p>Unbeatable deals and exclusive offers on thousands of products.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-truck"></i>
-                        </div>
+                        <div class="feature-icon"><i class="bi bi-truck"></i></div>
                         <h3>Fast Shipping</h3>
                         <p>Quick and reliable delivery to your doorstep worldwide.</p>
                     </div>
@@ -444,7 +563,6 @@
         </div>
     </section>
 
-    <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
             <h2>Ready to Shop?</h2>
@@ -460,7 +578,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="row g-5 mb-5">

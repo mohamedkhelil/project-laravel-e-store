@@ -1,0 +1,144 @@
+
+.database\factories\categoryfactory::definitionY
+OC:\Users\21656\Documents\My Games\my-app\database\factories\CategoryFactory.php	 	("1*ê
+1 (
+
+ (	
+%1"$Arrayg
+e
+$ (0
+%2"__id*M
+
+__unknown_file (1*/$
+"database\factories\categoryfactory"
+faker><
+$ (:
+%3*"
+
+__unknown_file (
+
+%22uniquefd
+$ (K
+%4*"
+
+__unknown_file (
+
+%3* 
+
+__unknown_file (22randomnumberK
+I
+ (K
+%5"__concat*
+ (!
+	Category *
+$ (K
+
+%4‹
+ˆ
+ (	
+%6"__mapSet*"
+
+__unknown_file (
+
+%1*$
+
+__unknown_file (
+name*"
+
+__unknown_file (
+
+%5g
+e
+$ (0
+%7"__id*M
+
+__unknown_file (1*/$
+"database\factories\categoryfactory"
+faker><
+$ (:
+%8*"
+
+__unknown_file (
+
+%72uniquefd
+$ (K
+%9*"
+
+__unknown_file (
+
+%8* 
+
+__unknown_file (22randomnumberL
+J
+ (K
+%10"__concat*
+ (!
+	category-*
+$ (K
+
+%9
+Š
+ (	
+%11"__mapSet*"
+
+__unknown_file (
+
+%1*$
+
+__unknown_file (
+slug*#
+
+__unknown_file (
+
+%10Ñ
+Î
+ (	
+%12"__mapSet*"
+
+__unknown_file (
+
+%1*+
+
+__unknown_file (
+description*`
+
+__unknown_file (DB
+@High-quality products in this category offering excellent value.h
+f
+ ("
+%13"__id*M
+
+__unknown_file (1*/$
+"database\factories\categoryfactory"
+fakerB@
+ (.
+%14*#
+
+__unknown_file (
+
+%132optional><
+ (6
+%15*#
+
+__unknown_file (
+
+%142word
+Š
+ (	
+%16"__mapSet*"
+
+__unknown_file (
+
+%1*$
+
+__unknown_file (
+icon*#
+
+__unknown_file (
+
+%15"
+ (
+
+
+%1B&$
+"database\factories\categoryfactoryH

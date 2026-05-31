@@ -1,0 +1,138 @@
+
+-app\services\chatbotservice::saveconversationE
+9C:\Users\21656\Documents\My Games\my-app\app\Services.phpÎ Î(%"1*6
+2
+Services.php"!
+
+Û Û(
+implicit return*Ñ
+
+1
+Ì Ú(Z
+X
+
+Î Î(%
+$userMessage"__id*4
+
+__unknown_file (
+
+$userMessagestringZ
+X
+
+Î Î(%
+$botResponse"__id*4
+
+__unknown_file (
+
+$botResponsestring\
+Z
+
+Î Î(%
+$questionType"__id*5
+
+__unknown_file (
+
+$questionTypestring
+
+Ì Ú(	
+%1"$Arraya
+_
+
+Ó Ó($
+%2"__id*E
+
+__unknown_file ()*'
+app\services\chatbotservice"
+userF
+D
+
+Ó Ó((
+%3"__id**
+
+__unknown_file (*
+
+%2"
+idê
+ç
+
+Ì Ú(	
+%4"__mapSet*"
+
+__unknown_file (
+
+%1*'
+
+__unknown_file (	
+user_id*"
+
+__unknown_file (
+
+%3ü
+ú
+
+Ì Ú(	
+%5"__mapSet*"
+
+__unknown_file (
+
+%1*,
+
+__unknown_file (
+user_message*,
+
+__unknown_file (
+
+$userMessageü
+ú
+
+Ì Ú(	
+%6"__mapSet*"
+
+__unknown_file (
+
+%1*,
+
+__unknown_file (
+bot_response*,
+
+__unknown_file (
+
+$botResponse°
+û
+
+Ì Ú(	
+%7"__mapSet*"
+
+__unknown_file (
+
+%1*-
+
+__unknown_file (
+question_type*-
+
+__unknown_file (
+
+$questionTypeì
+ê
+
+Ì Ú(
+
+%8"app\models\conversation::create*7
+
+__unknown_file ("
+app\models\conversation*"
+
+__unknown_file (
+
+%1*
+2:$
+
+Î& Î(9
+$userMessagestring:$
+
+Î; Î(N
+$botResponsestring:%
+
+ÎP Î(d
+$questionTypestringB
+app\services\chatbotserviceH

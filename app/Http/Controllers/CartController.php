@@ -187,7 +187,7 @@ class CartController extends Controller
                 $couponCode = null;
                 
                 if ($couponData) {
-                    $discountPercentage = $couponData['percentage'];
+                    $discountPercentage = $couponData['discount'];
                     $couponCode = $couponData['code'];
                 }
                 

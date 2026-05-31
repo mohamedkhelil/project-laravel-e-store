@@ -1,0 +1,27 @@
+
+(app\services\chatbotservice::__constructR
+HC:\Users\21656\Documents\My Games\my-app\app\Services\ChatbotService.php ("1*:
+2
+ChatbotService.php"
+ (
+implicit return*ÿ
+1 (0s
+q
+ (
+$productService"__id*L
+
+__unknown_file (0
+.
+$productServiceapp\services\productservicev
+t
+ (/1
+app\services\chatbotservice"
+productService"__id*/
+
+__unknown_file (
+
+$productService*
+2::
+  (>.
+$productServiceapp\services\productserviceB
+app\services\chatbotserviceH

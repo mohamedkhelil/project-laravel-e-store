@@ -1,0 +1,61 @@
+
+,app\services\chatbotservice::constructpromptE
+9C:\Users\21656\Documents\My Games\my-app\app\Services.phpç ç($"1*©
+1
+è õ(R
+P
+
+ç ç($
+
+$context"__id*0
+
+__unknown_file (
+
+$contextstringT
+R
+
+ç ç($
+	$question"__id*1
+
+__unknown_file (
+
+	$questionstring◊
+‘
+
+è õ(
+%1"__concat*)
+
+ê í(
+
+
+**User Question:** *”
+
+í ö(7ƒ¡
+æ
+
+Please answer this question based on the data provided above. Be specific and accurate.
+If the question requires data lookup:
+1. Search through the provided data
+2. Answer with the most relevant information
+3. Provide helpful suggestions if applicable
+
+Format your response in a clear, conversational manner.*
+ê ê(
+
+
+$context*
+
+í í(
+
+	$question"
+
+è õ(
+
+%1: 
+
+ç% ç(4
+$contextstring:!
+
+ç6 ç(F
+	$questionstringB
+app\services\chatbotserviceH
