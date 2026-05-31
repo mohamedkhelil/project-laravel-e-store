@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1780235327">
-  <project timestamp="1780235327" name="Clover Coverage">
+<coverage generated="1780259215">
+  <project timestamp="1780259215" name="Clover Coverage">
     <package name="App\Http\Controllers">
       <file name="C:\Users\21656\Documents\My Games\my-app\app\Http\Controllers\AdminController.php">
         <class name="App\Http\Controllers\AdminController" namespace="App\Http\Controllers">
@@ -1360,8 +1360,8 @@
         <class name="App\Services\OrderService" namespace="App\Services">
           <metrics complexity="11" methods="7" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="55" coveredstatements="1" elements="62" coveredelements="2"/>
         </class>
-        <line num="14" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="6"/>
-        <line num="16" type="stmt" count="6"/>
+        <line num="14" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="18"/>
+        <line num="16" type="stmt" count="18"/>
         <line num="19" type="method" name="createOrderFromCart" visibility="public" complexity="4" crap="20" count="0"/>
         <line num="21" type="stmt" count="0"/>
         <line num="23" type="stmt" count="0"/>
@@ -1499,8 +1499,8 @@
         </class>
         <line num="15" type="method" name="user" visibility="public" complexity="1" crap="1" count="1"/>
         <line num="17" type="stmt" count="1"/>
-        <line num="20" type="method" name="product" visibility="public" complexity="1" crap="1" count="11"/>
-        <line num="22" type="stmt" count="11"/>
+        <line num="20" type="method" name="product" visibility="public" complexity="1" crap="1" count="13"/>
+        <line num="22" type="stmt" count="13"/>
         <line num="25" type="method" name="getSubtotalAttribute" visibility="public" complexity="1" crap="1" count="2"/>
         <line num="27" type="stmt" count="2"/>
         <metrics loc="30" ncloc="30" classes="1" methods="3" coveredmethods="3" conditionals="0" coveredconditionals="0" statements="3" coveredstatements="3" elements="6" coveredelements="6"/>
@@ -1509,8 +1509,8 @@
         <class name="App\Models\Category" namespace="App\Models">
           <metrics complexity="2" methods="2" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="2" coveredstatements="2" elements="4" coveredelements="4"/>
         </class>
-        <line num="20" type="method" name="products" visibility="public" complexity="1" crap="1" count="3"/>
-        <line num="22" type="stmt" count="3"/>
+        <line num="20" type="method" name="products" visibility="public" complexity="1" crap="1" count="4"/>
+        <line num="22" type="stmt" count="4"/>
         <line num="25" type="method" name="activeProducts" visibility="public" complexity="1" crap="1" count="1"/>
         <line num="27" type="stmt" count="1"/>
         <metrics loc="30" ncloc="30" classes="1" methods="2" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="2" coveredstatements="2" elements="4" coveredelements="4"/>
@@ -1567,10 +1567,10 @@
         <class name="App\Models\Product" namespace="App\Models">
           <metrics complexity="13" methods="13" coveredmethods="9" conditionals="0" coveredconditionals="0" statements="13" coveredstatements="9" elements="26" coveredelements="18"/>
         </class>
-        <line num="33" type="method" name="category" visibility="public" complexity="1" crap="1" count="5"/>
-        <line num="35" type="stmt" count="5"/>
-        <line num="38" type="method" name="reviews" visibility="public" complexity="1" crap="1" count="12"/>
-        <line num="40" type="stmt" count="12"/>
+        <line num="33" type="method" name="category" visibility="public" complexity="1" crap="1" count="6"/>
+        <line num="35" type="stmt" count="6"/>
+        <line num="38" type="method" name="reviews" visibility="public" complexity="1" crap="1" count="14"/>
+        <line num="40" type="stmt" count="14"/>
         <line num="43" type="method" name="orderItems" visibility="public" complexity="1" crap="2" count="0"/>
         <line num="45" type="stmt" count="0"/>
         <line num="48" type="method" name="wishlists" visibility="public" complexity="1" crap="1" count="1"/>
@@ -1589,10 +1589,10 @@
         <line num="80" type="stmt" count="8"/>
         <line num="83" type="method" name="isInStock" visibility="public" complexity="1" crap="1" count="2"/>
         <line num="85" type="stmt" count="2"/>
-        <line num="88" type="method" name="decreaseStock" visibility="public" complexity="1" crap="1" count="13"/>
-        <line num="90" type="stmt" count="13"/>
-        <line num="93" type="method" name="increaseStock" visibility="public" complexity="1" crap="1" count="3"/>
-        <line num="95" type="stmt" count="3"/>
+        <line num="88" type="method" name="decreaseStock" visibility="public" complexity="1" crap="1" count="15"/>
+        <line num="90" type="stmt" count="15"/>
+        <line num="93" type="method" name="increaseStock" visibility="public" complexity="1" crap="1" count="4"/>
+        <line num="95" type="stmt" count="4"/>
         <metrics loc="98" ncloc="98" classes="1" methods="13" coveredmethods="9" conditionals="0" coveredconditionals="0" statements="13" coveredstatements="9" elements="26" coveredelements="18"/>
       </file>
       <file name="C:\Users\21656\Documents\My Games\my-app\app\Models\Review.php">
@@ -1601,8 +1601,8 @@
         </class>
         <line num="25" type="method" name="product" visibility="public" complexity="1" crap="1" count="1"/>
         <line num="27" type="stmt" count="1"/>
-        <line num="30" type="method" name="user" visibility="public" complexity="1" crap="1" count="1"/>
-        <line num="32" type="stmt" count="1"/>
+        <line num="30" type="method" name="user" visibility="public" complexity="1" crap="1" count="2"/>
+        <line num="32" type="stmt" count="2"/>
         <line num="35" type="method" name="scopeByRating" visibility="public" complexity="1" crap="2" count="0"/>
         <line num="37" type="stmt" count="0"/>
         <line num="40" type="method" name="scopeTopRated" visibility="public" complexity="1" crap="2" count="0"/>
@@ -1615,11 +1615,11 @@
         <class name="App\Models\User" namespace="App\Models">
           <metrics complexity="11" methods="11" coveredmethods="9" conditionals="0" coveredconditionals="0" statements="14" coveredstatements="12" elements="25" coveredelements="21"/>
         </class>
-        <line num="28" type="method" name="casts" visibility="protected" complexity="1" crap="1" count="170"/>
-        <line num="30" type="stmt" count="170"/>
-        <line num="31" type="stmt" count="170"/>
-        <line num="32" type="stmt" count="170"/>
-        <line num="33" type="stmt" count="170"/>
+        <line num="28" type="method" name="casts" visibility="protected" complexity="1" crap="1" count="210"/>
+        <line num="30" type="stmt" count="210"/>
+        <line num="31" type="stmt" count="210"/>
+        <line num="32" type="stmt" count="210"/>
+        <line num="33" type="stmt" count="210"/>
         <line num="36" type="method" name="orders" visibility="public" complexity="1" crap="1" count="10"/>
         <line num="38" type="stmt" count="10"/>
         <line num="41" type="method" name="reviews" visibility="public" complexity="1" crap="1" count="2"/>
@@ -1648,8 +1648,8 @@
         </class>
         <line num="18" type="method" name="user" visibility="public" complexity="1" crap="1" count="2"/>
         <line num="20" type="stmt" count="2"/>
-        <line num="23" type="method" name="product" visibility="public" complexity="1" crap="1" count="3"/>
-        <line num="25" type="stmt" count="3"/>
+        <line num="23" type="method" name="product" visibility="public" complexity="1" crap="1" count="4"/>
+        <line num="25" type="stmt" count="4"/>
         <metrics loc="28" ncloc="28" classes="1" methods="2" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="2" coveredstatements="2" elements="4" coveredelements="4"/>
       </file>
     </package>
@@ -1658,10 +1658,10 @@
         <class name="App\Providers\AppServiceProvider" namespace="App\Providers">
           <metrics complexity="2" methods="2" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="2" coveredstatements="2" elements="4" coveredelements="4"/>
         </class>
-        <line num="12" type="method" name="register" visibility="public" complexity="1" crap="1" count="271"/>
-        <line num="15" type="stmt" count="271"/>
-        <line num="20" type="method" name="boot" visibility="public" complexity="1" crap="1" count="271"/>
-        <line num="23" type="stmt" count="271"/>
+        <line num="12" type="method" name="register" visibility="public" complexity="1" crap="1" count="408"/>
+        <line num="15" type="stmt" count="408"/>
+        <line num="20" type="method" name="boot" visibility="public" complexity="1" crap="1" count="408"/>
+        <line num="23" type="stmt" count="408"/>
         <metrics loc="25" ncloc="17" classes="1" methods="2" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="2" coveredstatements="2" elements="4" coveredelements="4"/>
       </file>
     </package>
